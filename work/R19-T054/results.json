@@ -1,0 +1,297 @@
+{
+  "task": "R19-T054",
+  "command": "node 22_Form_Using_Hooks/applied-labs/r19-t054/check.mjs",
+  "ranAt": "2026-11-28T06:21:23.751Z",
+  "versions": {
+    "node": "v26.0.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "esbuild": "0.28.2",
+    "@playwright/test": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "results": [
+    {
+      "name": "contract: changing channel removes the old subscription",
+      "input": [
+        "emit news n1",
+        "channel sports",
+        "emit news n2",
+        "emit sports s1"
+      ],
+      "expected": "news listeners 0, sports 1; only s1 shown after the switch",
+      "actual": [
+        {
+          "op": "load",
+          "listeners": {
+            "news": 1
+          },
+          "messages": []
+        },
+        {
+          "op": "emit news n1",
+          "listeners": {
+            "news": 1
+          },
+          "messages": [
+            "n1"
+          ]
+        },
+        {
+          "op": "channel sports",
+          "listeners": {
+            "sports": 1
+          },
+          "messages": []
+        },
+        {
+          "op": "emit news n2",
+          "listeners": {
+            "sports": 1
+          },
+          "messages": []
+        },
+        {
+          "op": "emit sports s1",
+          "listeners": {
+            "sports": 1
+          },
+          "messages": [
+            "s1"
+          ]
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "name": "contract: unmount leaves zero active listeners",
+      "input": [
+        "emit news n1",
+        "hide",
+        "emit news n2"
+      ],
+      "expected": "listeners {} after hide; no errors from the late emit",
+      "actual": [
+        {
+          "op": "load",
+          "listeners": {
+            "news": 1
+          },
+          "messages": []
+        },
+        {
+          "op": "emit news n1",
+          "listeners": {
+            "news": 1
+          },
+          "messages": [
+            "n1"
+          ]
+        },
+        {
+          "op": "hide",
+          "listeners": {},
+          "messages": null
+        },
+        {
+          "op": "emit news n2",
+          "listeners": {},
+          "messages": null
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "name": "invariant holds across a longer sequence",
+      "input": [
+        "emit news n1",
+        "emit sports s1",
+        "channel sports",
+        "emit sports s2",
+        "emit news n2",
+        "channel news",
+        "channel sports",
+        "emit sports s3",
+        "hide",
+        "emit sports s4",
+        "show",
+        "emit sports s5",
+        "channel news",
+        "hide"
+      ],
+      "expected": "page and listener counts match the model after every operation",
+      "actual": [
+        {
+          "op": "load",
+          "listeners": {
+            "news": 1
+          },
+          "messages": []
+        },
+        {
+          "op": "emit news n1",
+          "listeners": {
+            "news": 1
+          },
+          "messages": [
+            "n1"
+          ]
+        },
+        {
+          "op": "emit sports s1",
+          "listeners": {
+            "news": 1
+          },
+          "messages": [
+            "n1"
+          ]
+        },
+        {
+          "op": "channel sports",
+          "listeners": {
+            "sports": 1
+          },
+          "messages": []
+        },
+        {
+          "op": "emit sports s2",
+          "listeners": {
+            "sports": 1
+          },
+          "messages": [
+            "s2"
+          ]
+        },
+        {
+          "op": "emit news n2",
+          "listeners": {
+            "sports": 1
+          },
+          "messages": [
+            "s2"
+          ]
+        },
+        {
+          "op": "channel news",
+          "listeners": {
+            "news": 1
+          },
+          "messages": []
+        },
+        {
+          "op": "channel sports",
+          "listeners": {
+            "sports": 1
+          },
+          "messages": []
+        },
+        {
+          "op": "emit sports s3",
+          "listeners": {
+            "sports": 1
+          },
+          "messages": [
+            "s3"
+          ]
+        },
+        {
+          "op": "hide",
+          "listeners": {},
+          "messages": null
+        },
+        {
+          "op": "emit sports s4",
+          "listeners": {},
+          "messages": null
+        },
+        {
+          "op": "show",
+          "listeners": {
+            "sports": 1
+          },
+          "messages": []
+        },
+        {
+          "op": "emit sports s5",
+          "listeners": {
+            "sports": 1
+          },
+          "messages": [
+            "s5"
+          ]
+        },
+        {
+          "op": "channel news",
+          "listeners": {
+            "news": 1
+          },
+          "messages": []
+        },
+        {
+          "op": "hide",
+          "listeners": {},
+          "messages": null
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "name": "selecting the current channel again does not resubscribe",
+      "input": [
+        "emit news n1",
+        "channel news",
+        "emit news n2"
+      ],
+      "expected": "messages n1, n2 kept; one news listener",
+      "actual": [
+        {
+          "op": "load",
+          "listeners": {
+            "news": 1
+          },
+          "messages": []
+        },
+        {
+          "op": "emit news n1",
+          "listeners": {
+            "news": 1
+          },
+          "messages": [
+            "n1"
+          ]
+        },
+        {
+          "op": "channel news",
+          "listeners": {
+            "news": 1
+          },
+          "messages": [
+            "n1"
+          ]
+        },
+        {
+          "op": "emit news n2",
+          "listeners": {
+            "news": 1
+          },
+          "messages": [
+            "n1",
+            "n2"
+          ]
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "name": "the Send form emits on the selected channel",
+      "input": "type \"hello\" and press Send on #news; type \"   \" and press Send",
+      "expected": "one message \"hello\"; the blank draft is not sent",
+      "actual": {
+        "messages": [
+          "hello"
+        ]
+      },
+      "status": "pass"
+    }
+  ]
+}

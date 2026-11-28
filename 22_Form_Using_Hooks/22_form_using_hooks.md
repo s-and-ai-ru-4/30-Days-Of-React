@@ -968,6 +968,15 @@ ReactDOM.render(<App />, rootElement)
 
 Coming ..
 
+## Applied lab (added activity): effect cleanup
+
+This lab was added to the lesson and is not one of the original numbered exercises. [R19-T054](./applied-labs/r19-t054/README.md) uses a hooks form to choose a channel. A feed component subscribes to that channel in `useEffect` and unsubscribes in the effect's cleanup.
+
+- Input: switch the channel from `news` to `sports`. Expected result: the `news` subscription is removed and exactly one `sports` listener is active.
+- Input: untick "Show feed". Expected result: zero active listeners.
+
+Check it with `node 22_Form_Using_Hooks/applied-labs/r19-t054/check.mjs` from the repository root.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 21](../21_Introducing_Hooks/21_introducing_hooks.md) | [Day 23>>](../23_Fetching_Data_Using_Hooks/23_fetching_data_using_hooks.md)

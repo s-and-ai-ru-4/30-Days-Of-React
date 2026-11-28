@@ -1,0 +1,79 @@
+Mutation: the effect no longer returns its cleanup function.
+
+FAIL  contract: changing channel removes the old subscription
+      expect(received).toEqual(expected) // deep equality
+      
+      - Expected  - 1
+      + Received  + 1
+      
+        Object {
+          "listeners": Object {
+      -     "news": 1,
+      +     "news": 2,
+          },
+          "messages": Array [],
+          "op": "load",
+        }
+FAIL  contract: unmount leaves zero active listeners
+      expect(received).toEqual(expected) // deep equality
+      
+      - Expected  - 1
+      + Received  + 1
+      
+        Object {
+          "listeners": Object {
+      -     "news": 1,
+      +     "news": 2,
+          },
+          "messages": Array [],
+          "op": "load",
+        }
+FAIL  invariant holds across a longer sequence
+      expect(received).toEqual(expected) // deep equality
+      
+      - Expected  - 1
+      + Received  + 1
+      
+        Object {
+          "listeners": Object {
+      -     "news": 1,
+      +     "news": 2,
+          },
+          "messages": Array [],
+          "op": "load",
+        }
+FAIL  selecting the current channel again does not resubscribe
+      expect(received).toEqual(expected) // deep equality
+      
+      - Expected  - 1
+      + Received  + 1
+      
+        Object {
+          "listeners": Object {
+      -     "news": 1,
+      +     "news": 2,
+          },
+          "messages": Array [],
+          "op": "load",
+        }
+FAIL  the Send form emits on the selected channel
+      expect(locator).toHaveText(expected) failed
+      
+      Locator: getByTestId('messages').getByRole('listitem')
+      Timeout: 5000ms
+      - Expected  - 0
+      + Received  + 1
+      
+        Array [
+          "hello",
+      +   "hello",
+        ]
+      
+      Call log:
+        - Expect "toHaveText" getByTestId('messages').getByRole('listitem') with timeout 5000ms
+        - waiting for getByTestId('messages').getByRole('listitem')
+          14 × locator resolved to 2 elements
+      
+
+0/5 passed. Evidence: work/R19-T054/
+exit code: 1
