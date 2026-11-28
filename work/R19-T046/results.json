@@ -1,0 +1,60 @@
+{
+  "task": "R19-T046",
+  "command": "node 03_Day_Setting_Up/applied-labs/r19-t046/check.mjs",
+  "ranAt": "2026-11-28T09:25:42.653Z",
+  "versions": {
+    "node": "v26.13.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "esbuild": "0.28.2",
+    "@playwright/test": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "results": [
+    {
+      "name": "contract: product card renders with title and useful image alt text",
+      "input": "default product card",
+      "expected": {
+        "title": "Minimalist Desk Lamp",
+        "alt": "non-empty useful description"
+      },
+      "actual": {
+        "title": "Minimalist Desk Lamp",
+        "altText": "Adjustable warm LED desk lamp with matte black metal finish"
+      },
+      "status": "pass"
+    },
+    {
+      "name": "contract: script tag in description renders safely as text without execution",
+      "input": {
+        "description": "<script>alert(1)</script>"
+      },
+      "expected": "literal text \"<script>alert(1)</script>\", no script DOM node, no alert dialog",
+      "actual": {
+        "renderedText": "<script>alert(1)</script>",
+        "scriptsInjected": 0,
+        "alertFired": false
+      },
+      "status": "pass"
+    },
+    {
+      "name": "contribution focus: worked explanation outlines input through intermediate AST to output",
+      "input": "worked explanation inspection",
+      "expected": "step-input, step-intermediate, step-output rendered",
+      "actual": {
+        "explanationVisible": true,
+        "astContainsInput": true
+      },
+      "status": "pass"
+    },
+    {
+      "name": "interactive: user input updates card and explanation dynamically",
+      "input": "fill textarea with \"Fresh update & test\"",
+      "expected": "rendered text reflects updated input safely",
+      "actual": {
+        "updatedText": "Fresh update & test"
+      },
+      "status": "pass"
+    }
+  ]
+}
