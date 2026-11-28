@@ -1,0 +1,32 @@
+Mutation: blank titles are no longer rejected.
+
+pass  contract: add two, complete one, filter completed leaves exactly one
+FAIL  rejects blank title ""
+      expect(locator).toHaveText(expected) failed
+      
+      Locator: getByRole('alert')
+      Expected: "Task title cannot be empty."
+      Timeout: 5000ms
+      Error: element(s) not found
+      
+      Call log:
+        - Expect "toHaveText" getByRole('alert') with timeout 5000ms
+        - waiting for getByRole('alert')
+      
+FAIL  rejects blank title "   "
+      expect(locator).toHaveText(expected) failed
+      
+      Locator: getByRole('alert')
+      Expected: "Task title cannot be empty."
+      Timeout: 5000ms
+      Error: element(s) not found
+      
+      Call log:
+        - Expect "toHaveText" getByRole('alert') with timeout 5000ms
+        - waiting for getByRole('alert')
+      
+pass  loads the local fixture and filters it
+pass  reopening a task moves it back to Active
+
+3/5 passed. Evidence: work/R19-T050/
+exit code: 1

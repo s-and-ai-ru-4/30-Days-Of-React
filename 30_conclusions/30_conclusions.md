@@ -29,6 +29,15 @@ Now it is time to express your thoughts about the Author and 30DaysOfReact. You 
 
 # Exercises
 
+## Applied lab (added activity): task board
+
+This lab was added to the lesson. The lesson itself has no numbered exercises. [R19-T050](./applied-labs/r19-t050/README.md) is a small task board with add, complete and filter, loaded from a local fixture, with feedback announced to screen readers.
+
+- Input: add two tasks, complete one, then filter by Completed. Expected result: exactly one task is listed.
+- Input: add a blank or whitespace-only title. Expected result: it is rejected with "Task title cannot be empty."
+
+Check it with `node 30_conclusions/applied-labs/r19-t050/check.mjs` from the repository root.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 29](../29_explore/29_explore.md)

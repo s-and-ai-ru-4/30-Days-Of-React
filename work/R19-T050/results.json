@@ -1,0 +1,101 @@
+{
+  "task": "R19-T050",
+  "command": "node 30_conclusions/applied-labs/r19-t050/check.mjs",
+  "ranAt": "2026-11-28T06:23:17.583Z",
+  "versions": {
+    "node": "v26.0.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "esbuild": "0.28.2",
+    "@playwright/test": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "results": [
+    {
+      "name": "contract: add two, complete one, filter completed leaves exactly one",
+      "input": {
+        "fixture": {
+          "tasks": []
+        },
+        "steps": [
+          "add \"Buy milk\"",
+          "add \"Call Sam\"",
+          "complete \"Buy milk\"",
+          "filter Completed"
+        ]
+      },
+      "expected": [
+        "Buy milk"
+      ],
+      "actual": {
+        "shown": [
+          " Buy milk"
+        ],
+        "status": "Showing 1 completed task."
+      },
+      "status": "pass"
+    },
+    {
+      "name": "rejects blank title \"\"",
+      "input": {
+        "fixture": {
+          "tasks": []
+        },
+        "title": ""
+      },
+      "expected": "alert \"Task title cannot be empty.\", aria-invalid, no task added",
+      "actual": {
+        "afterBlank": 0,
+        "afterValid": [
+          " Real task"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "name": "rejects blank title \"   \"",
+      "input": {
+        "fixture": {
+          "tasks": []
+        },
+        "title": "   "
+      },
+      "expected": "alert \"Task title cannot be empty.\", aria-invalid, no task added",
+      "actual": {
+        "afterBlank": 0,
+        "afterValid": [
+          " Real task"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "name": "loads the local fixture and filters it",
+      "input": "fixtures.json (3 tasks, 1 completed)",
+      "expected": {
+        "All": 3,
+        "Active": 2,
+        "Completed": 1
+      },
+      "actual": {
+        "All": 3,
+        "Active": 2,
+        "Completed": 1
+      },
+      "status": "pass"
+    },
+    {
+      "name": "reopening a task moves it back to Active",
+      "input": "fixture; filter Completed; untick \"Review Day 22 forms\"; filter Active",
+      "expected": "Completed list empty; Active has 3",
+      "actual": {
+        "active": [
+          " Review Day 22 forms",
+          " Build the capstone board",
+          " Write the lab README"
+        ]
+      },
+      "status": "pass"
+    }
+  ]
+}
