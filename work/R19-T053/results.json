@@ -1,0 +1,193 @@
+{
+  "task": "R19-T053",
+  "command": "node 16_Higher_Order_Component/applied-labs/r19-t053/check.mjs",
+  "ranAt": "2026-11-28T06:20:03.544Z",
+  "versions": {
+    "node": "v26.0.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "esbuild": "0.28.2",
+    "@playwright/test": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "results": [
+    {
+      "name": "expected-result table agrees with the reference implementation",
+      "input": "expected.json sequences",
+      "expected": "every row matches referenceRun",
+      "actual": {
+        "sequencesCompared": 5
+      },
+      "status": "pass"
+    },
+    {
+      "name": "initial page shows the empty state",
+      "input": [],
+      "expected": [],
+      "actual": [
+        {
+          "title": "No record selected",
+          "body": "Pick a country from the list."
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "name": "contract: selecting B after A updates only the detail panel",
+      "input": [
+        "select Finland",
+        "select Japan"
+      ],
+      "expected": [
+        {
+          "title": "Finland",
+          "body": "Capital: Helsinki",
+          "listUpdates": 0,
+          "detailUpdates": 1
+        },
+        {
+          "title": "Japan",
+          "body": "Capital: Tokyo",
+          "listUpdates": 0,
+          "detailUpdates": 1
+        }
+      ],
+      "actual": [
+        {
+          "title": "Finland",
+          "body": "Capital: Helsinki",
+          "listUpdates": 0,
+          "detailUpdates": 1
+        },
+        {
+          "title": "Japan",
+          "body": "Capital: Tokyo",
+          "listUpdates": 0,
+          "detailUpdates": 1
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "name": "contract: clearing the selection shows the empty state",
+      "input": [
+        "select Japan",
+        "clear"
+      ],
+      "expected": [
+        {
+          "title": "Japan",
+          "body": "Capital: Tokyo",
+          "listUpdates": 0,
+          "detailUpdates": 1
+        },
+        {
+          "title": "No record selected",
+          "body": "Pick a country from the list.",
+          "listUpdates": 0,
+          "detailUpdates": 1
+        }
+      ],
+      "actual": [
+        {
+          "title": "Japan",
+          "body": "Capital: Tokyo",
+          "listUpdates": 0,
+          "detailUpdates": 1
+        },
+        {
+          "title": "No record selected",
+          "body": "Pick a country from the list.",
+          "listUpdates": 0,
+          "detailUpdates": 1
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "name": "selecting the same record again changes nothing",
+      "input": [
+        "select Japan",
+        "select Japan"
+      ],
+      "expected": [
+        {
+          "title": "Japan",
+          "body": "Capital: Tokyo",
+          "listUpdates": 0,
+          "detailUpdates": 1
+        },
+        {
+          "title": "Japan",
+          "body": "Capital: Tokyo",
+          "listUpdates": 0,
+          "detailUpdates": 0
+        }
+      ],
+      "actual": [
+        {
+          "title": "Japan",
+          "body": "Capital: Tokyo",
+          "listUpdates": 0,
+          "detailUpdates": 1
+        },
+        {
+          "title": "Japan",
+          "body": "Capital: Tokyo",
+          "listUpdates": 0,
+          "detailUpdates": 0
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "name": "select, clear, select another",
+      "input": [
+        "select Kenya",
+        "clear",
+        "select Finland"
+      ],
+      "expected": [
+        {
+          "title": "Kenya",
+          "body": "Capital: Nairobi",
+          "listUpdates": 0,
+          "detailUpdates": 1
+        },
+        {
+          "title": "No record selected",
+          "body": "Pick a country from the list.",
+          "listUpdates": 0,
+          "detailUpdates": 1
+        },
+        {
+          "title": "Finland",
+          "body": "Capital: Helsinki",
+          "listUpdates": 0,
+          "detailUpdates": 1
+        }
+      ],
+      "actual": [
+        {
+          "title": "Kenya",
+          "body": "Capital: Nairobi",
+          "listUpdates": 0,
+          "detailUpdates": 1
+        },
+        {
+          "title": "No record selected",
+          "body": "Pick a country from the list.",
+          "listUpdates": 0,
+          "detailUpdates": 1
+        },
+        {
+          "title": "Finland",
+          "body": "Capital: Helsinki",
+          "listUpdates": 0,
+          "detailUpdates": 1
+        }
+      ],
+      "status": "pass"
+    }
+  ]
+}

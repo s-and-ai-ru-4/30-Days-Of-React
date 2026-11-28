@@ -207,6 +207,15 @@ The is above example is one use case of Higher Order Component. However, its use
 
 coming
 
+## Applied lab (added activity): list and detail with a HOC
+
+This lab was added to the lesson and is not one of the original numbered exercises. [R19-T053](./applied-labs/r19-t053/README.md) builds a country list and a detail panel. One class component owns the selection, and a higher order component counts how often each panel renders.
+
+- Input: select Finland, then Japan. Expected result: the detail panel shows Japan and the list does not re-render.
+- Input: select Japan, then clear the selection. Expected result: the detail panel shows "No record selected".
+
+Check it with `node 16_Higher_Order_Component/applied-labs/r19-t053/check.mjs` from the repository root.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 15](../15_Third_Party_Packages/15_third_party_packages.md) | [Day 17 >>](../17_React_Router/17_react_router.md)

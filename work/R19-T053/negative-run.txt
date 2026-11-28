@@ -1,0 +1,67 @@
+Mutation: HOC wrapper extends Component instead of PureComponent, so the list re-renders on every selection.
+
+pass  expected-result table agrees with the reference implementation
+pass  initial page shows the empty state
+FAIL  contract: selecting B after A updates only the detail panel
+      step 1: select Finland
+      
+      expect(received).toEqual(expected) // deep equality
+      
+      - Expected  - 1
+      + Received  + 1
+      
+        Object {
+          "body": "Capital: Helsinki",
+          "detailUpdates": 1,
+      -   "listUpdates": 0,
+      +   "listUpdates": 1,
+          "title": "Finland",
+        }
+FAIL  contract: clearing the selection shows the empty state
+      step 1: select Japan
+      
+      expect(received).toEqual(expected) // deep equality
+      
+      - Expected  - 1
+      + Received  + 1
+      
+        Object {
+          "body": "Capital: Tokyo",
+          "detailUpdates": 1,
+      -   "listUpdates": 0,
+      +   "listUpdates": 1,
+          "title": "Japan",
+        }
+FAIL  selecting the same record again changes nothing
+      step 1: select Japan
+      
+      expect(received).toEqual(expected) // deep equality
+      
+      - Expected  - 1
+      + Received  + 1
+      
+        Object {
+          "body": "Capital: Tokyo",
+          "detailUpdates": 1,
+      -   "listUpdates": 0,
+      +   "listUpdates": 1,
+          "title": "Japan",
+        }
+FAIL  select, clear, select another
+      step 1: select Kenya
+      
+      expect(received).toEqual(expected) // deep equality
+      
+      - Expected  - 1
+      + Received  + 1
+      
+        Object {
+          "body": "Capital: Nairobi",
+          "detailUpdates": 1,
+      -   "listUpdates": 0,
+      +   "listUpdates": 1,
+          "title": "Kenya",
+        }
+
+2/6 passed. Evidence: work/R19-T053/
+exit code: 1

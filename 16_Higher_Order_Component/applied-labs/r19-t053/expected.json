@@ -1,0 +1,47 @@
+{
+  "records": [
+    { "id": "a", "name": "Finland", "capital": "Helsinki" },
+    { "id": "b", "name": "Japan", "capital": "Tokyo" },
+    { "id": "c", "name": "Kenya", "capital": "Nairobi" }
+  ],
+  "sequences": [
+    {
+      "name": "initial page shows the empty state",
+      "steps": [],
+      "expected": []
+    },
+    {
+      "name": "contract: selecting B after A updates only the detail panel",
+      "steps": ["select Finland", "select Japan"],
+      "expected": [
+        { "title": "Finland", "body": "Capital: Helsinki", "listUpdates": 0, "detailUpdates": 1 },
+        { "title": "Japan", "body": "Capital: Tokyo", "listUpdates": 0, "detailUpdates": 1 }
+      ]
+    },
+    {
+      "name": "contract: clearing the selection shows the empty state",
+      "steps": ["select Japan", "clear"],
+      "expected": [
+        { "title": "Japan", "body": "Capital: Tokyo", "listUpdates": 0, "detailUpdates": 1 },
+        { "title": "No record selected", "body": "Pick a country from the list.", "listUpdates": 0, "detailUpdates": 1 }
+      ]
+    },
+    {
+      "name": "selecting the same record again changes nothing",
+      "steps": ["select Japan", "select Japan"],
+      "expected": [
+        { "title": "Japan", "body": "Capital: Tokyo", "listUpdates": 0, "detailUpdates": 1 },
+        { "title": "Japan", "body": "Capital: Tokyo", "listUpdates": 0, "detailUpdates": 0 }
+      ]
+    },
+    {
+      "name": "select, clear, select another",
+      "steps": ["select Kenya", "clear", "select Finland"],
+      "expected": [
+        { "title": "Kenya", "body": "Capital: Nairobi", "listUpdates": 0, "detailUpdates": 1 },
+        { "title": "No record selected", "body": "Pick a country from the list.", "listUpdates": 0, "detailUpdates": 1 },
+        { "title": "Finland", "body": "Capital: Helsinki", "listUpdates": 0, "detailUpdates": 1 }
+      ]
+    }
+  ]
+}
