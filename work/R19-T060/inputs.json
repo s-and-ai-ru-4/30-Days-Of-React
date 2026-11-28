@@ -1,0 +1,5 @@
+{
+  "basePath": "/course/",
+  "knownRoute": "/course/items/42",
+  "mutant": "Change the base prefix condition to /wrong-course/."
+}

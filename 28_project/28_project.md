@@ -34,3 +34,7 @@ In this section, you and I will develop an old version of twitter post.
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 27](../27_Ref/27_ref.md) | [Day 29>>]()
+
+## Added applied activity: Course base paths
+
+Serve under /course/, load a local asset and known route, then refresh the detail URL. The example and runnable browser check are in [`applied-labs/r19-t060/`](applied-labs/r19-t060/README.md). This is a new activity, not an original numbered exercise.
