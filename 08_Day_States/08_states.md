@@ -508,6 +508,15 @@ I believe that now you have a very good understanding of state. After this, we w
 
 Coming
 
+## Applied lab (added activity): quantity control
+
+This lab was added to the lesson and is not one of the original numbered exercises. [R19-T055](./applied-labs/r19-t055/README.md) builds a class component quantity control with increment and decrement buttons and a lower bound of zero.
+
+- Input: two increments then one decrement, starting from zero. Expected result: `1`.
+- Input: decrement while the quantity is `0`. Expected result: it stays `0`.
+
+Check it with `node 08_Day_States/applied-labs/r19-t055/check.mjs` from the repository root.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 7](../07_Day_Class_Components/07_class_components.md) | [Day 9 >>](../09_Day_Conditional_Rendering/09_conditional_rendering.md)

@@ -1,0 +1,39 @@
+{
+  "sequences": [
+    {
+      "name": "contract: two increments then one decrement",
+      "storageSeed": {},
+      "ops": ["+", "+", "-"],
+      "expectedAfterEachOp": [1, 2, 1],
+      "expectedWrites": [["quantity", "1"], ["quantity", "2"], ["quantity", "1"]]
+    },
+    {
+      "name": "decrement at zero stays zero",
+      "storageSeed": {},
+      "ops": ["-", "-"],
+      "expectedAfterEachOp": [0, 0],
+      "expectedWrites": []
+    },
+    {
+      "name": "seeded storage counts down and stops at zero",
+      "storageSeed": { "quantity": "2" },
+      "ops": ["-", "-", "-", "+"],
+      "expectedAfterEachOp": [1, 0, 0, 1],
+      "expectedWrites": [["quantity", "1"], ["quantity", "0"], ["quantity", "1"]]
+    },
+    {
+      "name": "negative stored value is treated as zero",
+      "storageSeed": { "quantity": "-4" },
+      "ops": ["-", "+"],
+      "expectedAfterEachOp": [0, 1],
+      "expectedWrites": [["quantity", "1"]]
+    },
+    {
+      "name": "non-numeric stored value is treated as zero",
+      "storageSeed": { "quantity": "abc" },
+      "ops": ["+"],
+      "expectedAfterEachOp": [1],
+      "expectedWrites": [["quantity", "1"]]
+    }
+  ]
+}

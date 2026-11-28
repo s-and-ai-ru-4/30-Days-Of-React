@@ -1,0 +1,63 @@
+Mutation: decrement no longer clamps at zero (Math.max removed).
+
+pass  contract: two increments then one decrement
+FAIL  decrement at zero stays zero
+      expect(locator).toHaveText(expected) failed
+      
+      Locator:  getByTestId('quantity')
+      Expected: "0"
+      Received: "-1"
+      Timeout:  5000ms
+      
+      Call log:
+        - Expect "toHaveText" getByTestId('quantity') with timeout 5000ms
+        - waiting for getByTestId('quantity')
+          14 × locator resolved to <output aria-live="polite" data-testid="quantity">-1</output>
+             - unexpected value "-1"
+      
+FAIL  seeded storage counts down and stops at zero
+      expect(locator).toHaveText(expected) failed
+      
+      Locator:  getByTestId('quantity')
+      Expected: "0"
+      Received: "-1"
+      Timeout:  5000ms
+      
+      Call log:
+        - Expect "toHaveText" getByTestId('quantity') with timeout 5000ms
+        - waiting for getByTestId('quantity')
+          14 × locator resolved to <output aria-live="polite" data-testid="quantity">-1</output>
+             - unexpected value "-1"
+      
+FAIL  negative stored value is treated as zero
+      expect(locator).toHaveText(expected) failed
+      
+      Locator:  getByTestId('quantity')
+      Expected: "0"
+      Received: "-1"
+      Timeout:  5000ms
+      
+      Call log:
+        - Expect "toHaveText" getByTestId('quantity') with timeout 5000ms
+        - waiting for getByTestId('quantity')
+          14 × locator resolved to <output aria-live="polite" data-testid="quantity">-1</output>
+             - unexpected value "-1"
+      
+pass  non-numeric stored value is treated as zero
+FAIL  two isolated runs of every fixture agree
+      expect(locator).toHaveText(expected) failed
+      
+      Locator:  getByTestId('quantity')
+      Expected: "0"
+      Received: "-1"
+      Timeout:  5000ms
+      
+      Call log:
+        - Expect "toHaveText" getByTestId('quantity') with timeout 5000ms
+        - waiting for getByTestId('quantity')
+          14 × locator resolved to <output aria-live="polite" data-testid="quantity">-1</output>
+             - unexpected value "-1"
+      
+
+2/6 passed. Evidence: work/R19-T055/
+exit code: 1

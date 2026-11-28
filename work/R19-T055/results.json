@@ -1,0 +1,235 @@
+{
+  "task": "R19-T055",
+  "command": "node 08_Day_States/applied-labs/r19-t055/check.mjs",
+  "ranAt": "2026-11-28T06:16:33.457Z",
+  "versions": {
+    "node": "v26.0.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "esbuild": "0.28.2",
+    "@playwright/test": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "results": [
+    {
+      "name": "contract: two increments then one decrement",
+      "input": {
+        "storageSeed": {},
+        "ops": [
+          "+",
+          "+",
+          "-"
+        ]
+      },
+      "expected": {
+        "shown": [
+          1,
+          2,
+          1
+        ],
+        "writes": [
+          [
+            "quantity",
+            "1"
+          ],
+          [
+            "quantity",
+            "2"
+          ],
+          [
+            "quantity",
+            "1"
+          ]
+        ]
+      },
+      "actual": {
+        "shown": [
+          1,
+          2,
+          1
+        ],
+        "writes": [
+          [
+            "quantity",
+            "1"
+          ],
+          [
+            "quantity",
+            "2"
+          ],
+          [
+            "quantity",
+            "1"
+          ]
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "name": "decrement at zero stays zero",
+      "input": {
+        "storageSeed": {},
+        "ops": [
+          "-",
+          "-"
+        ]
+      },
+      "expected": {
+        "shown": [
+          0,
+          0
+        ],
+        "writes": []
+      },
+      "actual": {
+        "shown": [
+          0,
+          0
+        ],
+        "writes": []
+      },
+      "status": "pass"
+    },
+    {
+      "name": "seeded storage counts down and stops at zero",
+      "input": {
+        "storageSeed": {
+          "quantity": "2"
+        },
+        "ops": [
+          "-",
+          "-",
+          "-",
+          "+"
+        ]
+      },
+      "expected": {
+        "shown": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "writes": [
+          [
+            "quantity",
+            "1"
+          ],
+          [
+            "quantity",
+            "0"
+          ],
+          [
+            "quantity",
+            "1"
+          ]
+        ]
+      },
+      "actual": {
+        "shown": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "writes": [
+          [
+            "quantity",
+            "1"
+          ],
+          [
+            "quantity",
+            "0"
+          ],
+          [
+            "quantity",
+            "1"
+          ]
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "name": "negative stored value is treated as zero",
+      "input": {
+        "storageSeed": {
+          "quantity": "-4"
+        },
+        "ops": [
+          "-",
+          "+"
+        ]
+      },
+      "expected": {
+        "shown": [
+          0,
+          1
+        ],
+        "writes": [
+          [
+            "quantity",
+            "1"
+          ]
+        ]
+      },
+      "actual": {
+        "shown": [
+          0,
+          1
+        ],
+        "writes": [
+          [
+            "quantity",
+            "1"
+          ]
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "name": "non-numeric stored value is treated as zero",
+      "input": {
+        "storageSeed": {
+          "quantity": "abc"
+        },
+        "ops": [
+          "+"
+        ]
+      },
+      "expected": {
+        "shown": [
+          1
+        ],
+        "writes": [
+          [
+            "quantity",
+            "1"
+          ]
+        ]
+      },
+      "actual": {
+        "shown": [
+          1
+        ],
+        "writes": [
+          [
+            "quantity",
+            "1"
+          ]
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "name": "two isolated runs of every fixture agree",
+      "input": "all fixture sequences, each run in two fresh browser contexts",
+      "expected": "identical transcripts",
+      "actual": {
+        "runs": 2,
+        "sequences": 5,
+        "identical": true
+      },
+      "status": "pass"
+    }
+  ]
+}
