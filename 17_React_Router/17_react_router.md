@@ -1734,3 +1734,7 @@ coming
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 16](../16_Higher_Order_Component/16_higher_order_component.md) | [Day 18 >>](../18_projects/18_projects.md)
+
+## Added applied activity: Accessible route behavior
+
+Open a known local detail, an unknown route, and use browser Back. The example and runnable browser check are in [`applied-labs/r19-t057/`](applied-labs/r19-t057/README.md). This is a new activity, not an original numbered exercise.

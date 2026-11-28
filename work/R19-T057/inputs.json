@@ -1,0 +1,11 @@
+{
+  "routes": [
+    "/records/ada",
+    "/records/missing"
+  ],
+  "actions": [
+    "Open known route",
+    "Open unknown route",
+    "Use browser Back"
+  ]
+}

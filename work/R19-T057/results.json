@@ -1,0 +1,5 @@
+{
+  "status": "Not run: browser launch failed in the local environment before the Playwright check could start.",
+  "expected": "known and unknown routes render correctly and browser Back restores home",
+  "actual": null
+}
