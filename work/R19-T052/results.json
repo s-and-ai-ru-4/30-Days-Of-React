@@ -1,0 +1,201 @@
+{
+  "task": "R19-T052",
+  "command": "node 13_Day_Controlled_Versus_Uncontrolled_Input/applied-labs/r19-t052/check.mjs",
+  "ranAt": "2026-11-28T06:18:36.393Z",
+  "versions": {
+    "node": "v26.0.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "esbuild": "0.28.2",
+    "@playwright/test": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "results": [
+    {
+      "name": "slow response for A cannot overwrite newer response for B",
+      "input": "look up ada, look up bob, resolve bob, then resolve ada",
+      "expected": "shows Bob Kahn; ada ignored as superseded",
+      "actual": {
+        "shown": "Bob Kahn (United States)",
+        "events": [
+          {
+            "type": "request",
+            "id": "ada",
+            "request": 1
+          },
+          {
+            "type": "request",
+            "id": "bob",
+            "request": 2
+          },
+          {
+            "type": "applied",
+            "id": "bob",
+            "request": 2
+          },
+          {
+            "type": "ignored",
+            "id": "ada",
+            "request": 1,
+            "reason": "superseded"
+          }
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "name": "A resolving first while B is pending is still dropped",
+      "input": "look up ada, look up bob, resolve ada, then resolve bob",
+      "expected": "still loading bob after ada resolves; then Bob Kahn",
+      "actual": {
+        "shown": "Bob Kahn (United States)",
+        "applied": [
+          {
+            "type": "applied",
+            "id": "bob",
+            "request": 2
+          }
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "name": "injected real delays: ada 300 ms, bob 20 ms",
+      "input": {
+        "delays": {
+          "ada": 300,
+          "bob": 20
+        },
+        "lookups": [
+          "ada",
+          "bob"
+        ]
+      },
+      "expected": "Bob Kahn after both timers fire",
+      "actual": {
+        "shown": "Bob Kahn (United States)",
+        "events": [
+          {
+            "type": "request",
+            "id": "ada",
+            "request": 1
+          },
+          {
+            "type": "request",
+            "id": "bob",
+            "request": 2
+          },
+          {
+            "type": "applied",
+            "id": "bob",
+            "request": 2
+          },
+          {
+            "type": "ignored",
+            "id": "ada",
+            "request": 1,
+            "reason": "superseded"
+          }
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "name": "no state update after unmount",
+      "input": "look up ada, untick \"Show lookup\", resolve ada",
+      "expected": "ada ignored as unmounted; nothing applied; no console errors",
+      "actual": {
+        "events": [
+          {
+            "type": "request",
+            "id": "ada",
+            "request": 1
+          },
+          {
+            "type": "ignored",
+            "id": "ada",
+            "request": 1,
+            "reason": "unmounted"
+          }
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "name": "rejects \"\" without a request",
+      "input": "",
+      "expected": "Enter a user id.",
+      "actual": {
+        "shown": "Enter a user id.",
+        "requests": []
+      },
+      "status": "pass"
+    },
+    {
+      "name": "rejects \"   \" without a request",
+      "input": "   ",
+      "expected": "Enter a user id.",
+      "actual": {
+        "shown": "Enter a user id.",
+        "requests": []
+      },
+      "status": "pass"
+    },
+    {
+      "name": "rejects \"ad@\" without a request",
+      "input": "ad@",
+      "expected": "User ids use letters only.",
+      "actual": {
+        "shown": "User ids use letters only.",
+        "requests": []
+      },
+      "status": "pass"
+    },
+    {
+      "name": "rejects \"ada 2\" without a request",
+      "input": "ada 2",
+      "expected": "User ids use letters only.",
+      "actual": {
+        "shown": "User ids use letters only.",
+        "requests": []
+      },
+      "status": "pass"
+    },
+    {
+      "name": "an empty submit retires the request in flight",
+      "input": "look up ada, submit an empty box, resolve ada",
+      "expected": "stays on \"Enter a user id.\"; ada ignored as superseded",
+      "actual": {
+        "shown": "Enter a user id.",
+        "events": [
+          {
+            "type": "request",
+            "id": "ada",
+            "request": 1
+          },
+          {
+            "type": "rejected",
+            "input": "",
+            "request": 2
+          },
+          {
+            "type": "ignored",
+            "id": "ada",
+            "request": 1,
+            "reason": "superseded"
+          }
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "name": "unknown id shows an empty result",
+      "input": "  ZED  ",
+      "expected": "No user found for \"zed\".",
+      "actual": {
+        "shown": "No user found for \"zed\"."
+      },
+      "status": "pass"
+    }
+  ]
+}

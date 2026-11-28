@@ -1,0 +1,50 @@
+Mutation: stale-response guard removed (responses are always applied).
+
+FAIL  slow response for A cannot overwrite newer response for B
+      expect(received).toContainEqual(expected) // deep equality
+      
+      Expected value: {"id": "ada", "reason": "superseded", "request": 1, "type": "ignored"}
+      Received array: [{"id": "ada", "request": 1, "type": "request"}, {"id": "bob", "request": 2, "type": "request"}, {"id": "bob", "request": 2, "type": "applied"}, {"id": "ada", "request": 1, "type": "applied"}]
+      
+      Call Log:
+      - Timeout 5000ms exceeded while waiting on the predicate
+FAIL  A resolving first while B is pending is still dropped
+      expect(received).toContainEqual(expected) // deep equality
+      
+      Expected value: {"id": "ada", "reason": "superseded", "request": 1, "type": "ignored"}
+      Received array: [{"id": "ada", "request": 1, "type": "request"}, {"id": "bob", "request": 2, "type": "request"}, {"id": "ada", "request": 1, "type": "applied"}]
+      
+      Call Log:
+      - Timeout 5000ms exceeded while waiting on the predicate
+FAIL  injected real delays: ada 300 ms, bob 20 ms
+      expect(received).toContainEqual(expected) // deep equality
+      
+      Expected value: {"id": "ada", "reason": "superseded", "request": 1, "type": "ignored"}
+      Received array: [{"id": "ada", "request": 1, "type": "request"}, {"id": "bob", "request": 2, "type": "request"}, {"id": "bob", "request": 2, "type": "applied"}, {"id": "ada", "request": 1, "type": "applied"}]
+      
+      Call Log:
+      - Timeout 5000ms exceeded while waiting on the predicate
+FAIL  no state update after unmount
+      expect(received).toContainEqual(expected) // deep equality
+      
+      Expected value: {"id": "ada", "reason": "unmounted", "request": 1, "type": "ignored"}
+      Received array: [{"id": "ada", "request": 1, "type": "request"}, {"id": "ada", "request": 1, "type": "applied"}]
+      
+      Call Log:
+      - Timeout 5000ms exceeded while waiting on the predicate
+pass  rejects "" without a request
+pass  rejects "   " without a request
+pass  rejects "ad@" without a request
+pass  rejects "ada 2" without a request
+FAIL  an empty submit retires the request in flight
+      expect(received).toContainEqual(expected) // deep equality
+      
+      Expected value: {"id": "ada", "reason": "superseded", "request": 1, "type": "ignored"}
+      Received array: [{"id": "ada", "request": 1, "type": "request"}, {"input": "", "request": 2, "type": "rejected"}, {"id": "ada", "request": 1, "type": "applied"}]
+      
+      Call Log:
+      - Timeout 5000ms exceeded while waiting on the predicate
+pass  unknown id shows an empty result
+
+5/10 passed. Evidence: work/R19-T052/
+exit code: 1

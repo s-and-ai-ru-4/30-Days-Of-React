@@ -172,6 +172,16 @@ Most of the time we use controlled input instead of uncontrolled input. In case 
 9. When do you use controlled input?
 10. Do you use a controlled or uncontrolled input to validate form input fields?
 
+## Applied lab (added activity): ignoring stale responses
+
+This lab was added to the lesson and is not one of the original numbered exercises. [R19-T052](./applied-labs/r19-t052/README.md) uses an uncontrolled input with a ref to look up a user through a delayed, injected request. It handles responses that come back out of order or after the form is gone.
+
+- Input: look up `ada` (slow), then `bob` (fast). Expected result: Bob is shown and the late answer for `ada` is ignored.
+- Input: look up `ada`, then remove the form before it answers. Expected result: no state update and no console errors.
+- Input: an empty or non-letter id. Expected result: a validation message and no request.
+
+Check it with `node 13_Day_Controlled_Versus_Uncontrolled_Input/applied-labs/r19-t052/check.mjs` from the repository root.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 12](../12_Day_Forms/12_forms.md) | [Day 14 >>]()

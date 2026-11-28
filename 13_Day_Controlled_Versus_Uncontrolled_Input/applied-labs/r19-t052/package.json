@@ -1,0 +1,18 @@
+{
+  "name": "r19-t052-stale-request-lab",
+  "private": true,
+  "type": "module",
+  "description": "Day 13 applied lab: uncontrolled lookup that ignores stale responses",
+  "scripts": {
+    "check": "node check.mjs",
+    "serve": "node check.mjs --serve"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "esbuild": "0.28.2"
+  }
+}
