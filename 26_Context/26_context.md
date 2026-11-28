@@ -36,3 +36,7 @@ It seems the react documentation has pretty good information about context, you 
 
 🎉 CONGRATULATIONS ! 🎉
 [<< Day 25](../25_Custom_Hooks/25_custom_hooks.md) | [Day 27>>](../27_Ref/27_ref.md)
+
+## Added applied activity: Theme context scope
+
+Toggle a nested consumer while an independently provided subtree keeps its own theme. The example and runnable browser check are in [`applied-labs/r19-t059/`](applied-labs/r19-t059/README.md). This is a new activity, not an original numbered exercise.
