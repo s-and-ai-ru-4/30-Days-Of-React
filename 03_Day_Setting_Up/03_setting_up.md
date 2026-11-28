@@ -766,6 +766,15 @@ The boilerplate code can be found [here](../03/../03_Day_Setting_Up/30-days-of-r
 
 ![User Card](../images/user_card_design_jsx.png)
 
+## Applied lab (added activity): JSX escaping
+
+This lab was added to the lesson as an explicitly specified applied lab. [R19-T046](./applied-labs/r19-t046/README.md) renders a product card with an image with accessible alternative text and a user-supplied description demonstrating JSX automatic escaping against script injection.
+
+- Input: product card with description `<script>alert(1)</script>`. Expected result: description rendered safely as literal text with no script injection.
+- Input: worked explanation inspection. Expected result: full explanation pipeline from raw input through virtual DOM intermediate representation to DOM TextNode output.
+
+Check it with `node 03_Day_Setting_Up/applied-labs/r19-t046/check.mjs` from the repository root.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 2](../02_Day_Introduction_to_React/02_introduction_to_react.md) | [Day 4 >>](../04_Day_Components/04_components.md)
