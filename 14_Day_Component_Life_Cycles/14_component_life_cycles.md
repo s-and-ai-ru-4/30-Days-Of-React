@@ -614,6 +614,15 @@ Coming
 
 Coming
 
+## Applied lab (added activity): remote-data state
+
+This lab was added to the lesson as an explicitly specified applied lab. [R19-T045](./applied-labs/r19-t045/README.md) uses an injected fetch adapter with loading, error, and retry states backed by local fixtures with zero live API calls.
+
+- Input: 200 success fixture. Expected result: data list renders 3 cat breeds.
+- Input: rejected request fixture followed by Retry click. Expected result: displays error alert with Retry button, recovers to success state upon retry.
+
+Check it with `node 14_Day_Component_Life_Cycles/applied-labs/r19-t045/check.mjs` from the repository root.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 13](../13_Day_Controlled_Versus_Uncontrolled_Input/13_uncontrolled_input.md) | [Day 15 >>](../15_Third_Party_Packages/15_third_party_packages.md)
