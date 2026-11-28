@@ -286,3 +286,7 @@ ReactDOM.render(<App />, rootElement)
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 5](./../05_Day_Props/05_props.md) | [Day 7 >>](../07_Day_Class_Components/07_class_components.md)
+
+## Added applied activity: Stable list keys
+
+Edit a record and move it; its value stays with its stable ID. The example and runnable browser check are in [`applied-labs/r19-t056/`](applied-labs/r19-t056/README.md). This is a new activity, not an original numbered exercise.

@@ -1,0 +1,17 @@
+{
+  "records": [
+    {
+      "id": "a",
+      "name": "Ada"
+    },
+    {
+      "id": "b",
+      "name": "Ben"
+    },
+    {
+      "id": "c",
+      "name": "Casey"
+    }
+  ],
+  "action": "Rename record b to Benoit and move it down one position."
+}
