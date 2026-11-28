@@ -1,0 +1,4 @@
+Node.js v26.13.1
+npm 11.20.0
+Playwright 1.51.1
+Chromium: browser launch attempted, but process exited before Playwright connected.

@@ -1,0 +1,16 @@
+{
+  "fixturePages": {
+    "1": [
+      "Miso",
+      "Pip"
+    ],
+    "2": [
+      "Juniper",
+      "Toast"
+    ],
+    "3": [
+      "Clover (first request fails; retry succeeds)"
+    ]
+  },
+  "scenario": "Load page 2 while page 1 is pending; page 3 fails then succeeds on retry."
+}

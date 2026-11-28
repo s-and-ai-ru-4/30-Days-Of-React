@@ -36,3 +36,7 @@ Your result should look like this [demo](https://www.30daysofreact.com/day-20/ca
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 19](../19_projects/19_projects.md) | [Day 21>>]()
+
+## Added applied activity: Gallery failure recovery
+
+Use local fixtures to replace pages, retry a failure, and ignore stale responses. The example and runnable browser check are in [`applied-labs/r19-t058/`](applied-labs/r19-t058/README.md). This is a new activity, not an original numbered exercise.
