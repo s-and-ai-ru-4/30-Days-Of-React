@@ -1,0 +1,7 @@
+body { font-family: system-ui, sans-serif; margin: 2rem; color: #18212f; }
+main { max-width: 48rem; margin: auto; }
+label { display: block; margin-bottom: .35rem; }
+select { padding: .4rem; text-transform: capitalize; }
+[data-view] { min-height: 3rem; padding: .75rem; margin: 1rem 0; background: #f2f5f9; }
+table { border-collapse: collapse; margin-top: .5rem; }
+th, td { border: 1px solid #b8c2d1; padding: .5rem .75rem; text-align: left; }

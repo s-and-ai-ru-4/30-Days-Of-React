@@ -777,6 +777,10 @@ Now it is time to express your thoughts about the Author and 30DaysOfReact. You 
 
 1. Fetching data takes some amount of time. A user has to wait until the data get loaded. Implement a loading functionality of a data is not fetched yet. You can simulate the delay using setTimeout.
 
+## Added activity: R19-T033 explicit result states
+
+Use the [R19-T033 applied lab](applied-labs/r19-t033/README.md) to practice conditional rendering from explicit state. **Inputs:** choose `loading`, `empty`, `success`, and `error`. **Expected result:** each input shows exactly one view: the loading message, the empty message, the two-item result list, or the error message. Compare each result with the independent expected-result reference table included in the lab; the browser check performs the same comparison.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 8](../08_Day_States/08_states.md) | [Day 10 >>](../10_React_Project_Folder_Structure/10_react_project_folder_structure.md)
