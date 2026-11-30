@@ -403,5 +403,15 @@ ReactDOM.render(<App />, rootElement)
 
 Convert everything you wrote to React hooks.
 
+## Applied lab (added activity): state-hook transitions
+
+This lab was added to the lesson as an explicitly specified applied lab. [R19-T048](./applied-labs/r19-t048/README.md) implements a counter using `useState` functional updates, a prop-restoring reset action, and an input-scale experiment across bounded interaction counts (5, 25, 100) reporting exact operation and render counts.
+
+- Input: click "Queue +2" on initialCount 10. Expected result: count transitions to 12 in one batched render.
+- Input: click "Reset". Expected result: count returns to initial prop value (10).
+- Input: 5, 25, and 100 repeated increments. Expected result: exact count matches interaction count and reports operation/render counts.
+
+Check it with `node 21_Introducing_Hooks/applied-labs/r19-t048/check.mjs` from the repository root.
+
 🎉 CONGRATULATIONS ! 🎉
 [<< Day 20](../20_projects/20_projects.md) | [Day 22>>]()

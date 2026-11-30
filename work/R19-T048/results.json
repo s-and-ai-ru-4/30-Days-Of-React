@@ -1,0 +1,87 @@
+{
+  "task": "R19-T048",
+  "command": "node 21_Introducing_Hooks/applied-labs/r19-t048/check.mjs",
+  "ranAt": "2026-11-30T10:16:41.625Z",
+  "versions": {
+    "node": "v26.13.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "esbuild": "0.28.2",
+    "@playwright/test": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "results": [
+    {
+      "name": "contract: two queued functional updates produce +2 in a single batch",
+      "input": {
+        "initialCount": 10,
+        "action": "Queue +2"
+      },
+      "expected": {
+        "count": "12",
+        "operations": "2",
+        "rendersDelta": 1
+      },
+      "actual": {
+        "count": "12",
+        "operations": "2",
+        "rendersDelta": 1
+      },
+      "status": "pass"
+    },
+    {
+      "name": "contract: reset restores the initial prop value",
+      "input": {
+        "initialCount": 10,
+        "steps": [
+          "Queue +2",
+          "Queue +2",
+          "Reset"
+        ]
+      },
+      "expected": {
+        "beforeReset": "14",
+        "afterReset": "10"
+      },
+      "actual": {
+        "beforeReset": "14",
+        "afterReset": "10"
+      },
+      "status": "pass"
+    },
+    {
+      "name": "contribution focus: bounded input-scale experiment across 3 sizes (5, 25, 100) reporting operation and render counts",
+      "input": {
+        "sizes": [
+          5,
+          25,
+          100
+        ]
+      },
+      "expected": "exact final count matching interaction count for each bounded size",
+      "actual": {
+        "measurements": [
+          {
+            "size": 5,
+            "finalCount": 5,
+            "operations": 5,
+            "renders": 6
+          },
+          {
+            "size": 25,
+            "finalCount": 25,
+            "operations": 25,
+            "renders": 26
+          },
+          {
+            "size": 100,
+            "finalCount": 100,
+            "operations": 100,
+            "renders": 101
+          }
+        ]
+      },
+      "status": "pass"
+    }
+  ]
+}
