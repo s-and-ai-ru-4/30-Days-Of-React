@@ -1,0 +1,26 @@
+Mutation: const isError = status !== 'error' // ONE-LINE MUTANT
+
+pass  contract: 200 success fixture loads data without live network
+FAIL  contract: rejected request shows error alert and Retry button — no content visible
+      expect(locator).toBeVisible() failed
+      
+      Locator: getByRole('alert')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+FAIL  regression focus: decisive condition — alert is shown ONLY on error status, not on success
+      expect(locator).toHaveCount(expected) failed
+      
+      Locator:  getByRole('alert')
+      Expected: 0
+      Received: 1
+      Timeout:  5000ms
+FAIL  contract: retry recovers from failure to success
+      expect(locator).toBeVisible() failed
+      
+      Locator: getByRole('alert')
+      Expected: visible
+      Timeout: 5000ms
+      Error: element(s) not found
+
+3/4 failed on mutant. Exit code: 1

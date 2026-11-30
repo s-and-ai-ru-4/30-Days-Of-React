@@ -1,0 +1,72 @@
+{
+  "task": "R19-T049",
+  "command": "node 14_Day_Component_Life_Cycles/applied-labs/r19-t049/check.mjs",
+  "ranAt": "2026-11-30T13:34:34.524Z",
+  "versions": {
+    "node": "v26.13.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "esbuild": "0.28.2",
+    "@playwright/test": "1.65.1"
+  },
+  "results": [
+    {
+      "name": "contract: 200 success fixture loads data without live network",
+      "input": {
+        "scenario": "success"
+      },
+      "expected": {
+        "breedsCount": 3,
+        "firstBreed": "Abyssinian"
+      },
+      "actual": {
+        "breedsCount": 3,
+        "firstBreed": "Abyssinian"
+      },
+      "status": "pass"
+    },
+    {
+      "name": "contract: rejected request shows error alert and Retry button — no content visible",
+      "input": {
+        "scenario": "failure"
+      },
+      "expected": {
+        "alertVisible": true,
+        "retryVisible": true
+      },
+      "actual": {
+        "alertVisible": true,
+        "retryVisible": true
+      },
+      "status": "pass"
+    },
+    {
+      "name": "regression focus: decisive condition — alert is shown ONLY on error status, not on success",
+      "input": {
+        "scenario": "success"
+      },
+      "expected": "zero alert elements on successful load",
+      "actual": {
+        "alertOnSuccess": 0
+      },
+      "status": "pass"
+    },
+    {
+      "name": "contract: retry recovers from failure to success",
+      "input": {
+        "scenario": "retry-success",
+        "steps": [
+          "load fails",
+          "click Retry"
+        ]
+      },
+      "expected": {
+        "breedsCount": 3
+      },
+      "actual": {
+        "breedsCount": 3
+      },
+      "status": "pass"
+    }
+  ]
+}

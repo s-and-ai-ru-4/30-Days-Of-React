@@ -1,0 +1,7 @@
+{
+  "cats": [
+    { "id": "cat-1", "name": "Abyssinian", "origin": "Egypt" },
+    { "id": "cat-2", "name": "Bengal", "origin": "United States" },
+    { "id": "cat-3", "name": "Birman", "origin": "Burma" }
+  ]
+}
