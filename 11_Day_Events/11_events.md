@@ -234,6 +234,10 @@ Implement the following using onMouseEnter event
 
 Coming
 
+### Added activity: controlled form validation
+
+Try the standalone [controlled form validation lab](applied-labs/r19-t030/README.md). Use the labelled name and email fields to check blank and invalid submissions, then correct the values and submit without restarting. A successful submit displays one normalized payload. Run it with `node 11_Day_Events/applied-labs/r19-t030/check.mjs` from the repository root. This is an added activity, not an original numbered exercise.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 10](../10_React_Project_Folder_Structure/10_react_project_folder_structure.md) | [Day 12 >>](../12_Day_Forms/12_forms.md)
