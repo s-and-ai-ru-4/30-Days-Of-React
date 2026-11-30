@@ -614,6 +614,10 @@ Coming
 
 Coming
 
+### Added activity: remote data states
+
+Try the standalone [remote data states lab](applied-labs/r19-t029/README.md). It uses local fixtures to show loading, a successful 200 response, a rejected request, and recovery after retry. Compare input sizes of 1, 10, and 25 items; each result reports its item and operation counts. Run it with `node applied-labs/r19-t029/check.mjs` from the repository root. This is an added activity, not an original numbered exercise.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 13](../13_Day_Controlled_Versus_Uncontrolled_Input/13_uncontrolled_input.md) | [Day 15 >>](../15_Third_Party_Packages/15_third_party_packages.md)
