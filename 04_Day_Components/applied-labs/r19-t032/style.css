@@ -1,0 +1,10 @@
+body { font-family: system-ui, sans-serif; margin: 2rem; color: #18212f; }
+main { max-width: 44rem; margin: auto; }
+li { margin: .75rem 0; }
+label { display: block; margin: 1.5rem 0 .35rem; }
+input { padding: .45rem; margin-right: .75rem; }
+.badge { display: inline-block; border-radius: 999px; padding: .25rem .7rem; font-weight: 650; }
+.badge--pending { color: #744b00; background: #fff0c2; }
+.badge--success { color: #155c2c; background: #d9f4df; }
+.badge--error { color: #8a2020; background: #fde0e0; }
+.badge--unknown { color: #414b5a; background: #e8ecf2; }

@@ -515,6 +515,10 @@ ReactDOM.render(<HexaColor />, rootElement)
 
    ![User Card](../images/user_card_design_jsx.png)
 
+## Added activity: R19-T032 status badge boundary
+
+Use the [R19-T032 applied lab](applied-labs/r19-t032/README.md) to practice reusable functional components. **Inputs:** try the exact values `pending`, `success`, and `error`, then try an empty value, a padded value such as ` pending`, a differently cased value such as `Pending`, and an unknown value. **Expected result:** the three exact lowercase values render their visible labels; every other value renders `Unknown status`. The boundary is exact matching: values are not trimmed or case-normalized.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 3](../30-Days-Of-React/03_Day_Setting_Up/03_setting_up.md) | [Day 5 >>](../05_Day_Props/05_props.md)
