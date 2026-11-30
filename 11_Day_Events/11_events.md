@@ -234,6 +234,10 @@ Implement the following using onMouseEnter event
 
 Coming
 
+## Added activity: R19-T028 controlled form validation
+
+Use the [R19-T028 applied lab](applied-labs/r19-t028/README.md) to practice controlled inputs and form events. **Inputs:** submit with both fields blank; then enter `Ada Lovelace` and an invalid email; finally correct the email to `ADA@EXAMPLE.COM` (surrounding spaces are allowed). **Expected result:** the blank name and invalid email each block submission with an inline error; correcting each field clears its error, and the valid retry in the same session displays one payload with the trimmed name `Ada Lovelace` and normalized email `ada@example.com`.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 10](../10_React_Project_Folder_Structure/10_react_project_folder_structure.md) | [Day 12 >>](../12_Day_Forms/12_forms.md)
