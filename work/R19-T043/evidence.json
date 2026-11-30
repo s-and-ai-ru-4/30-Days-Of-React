@@ -1,0 +1,8 @@
+{
+  "task": "R19-T043",
+  "environment": { "node": "v24.22.3", "vite": "5.4.14", "playwright": "1.51.0", "browser": "Chromium 134.0.6998.35" },
+  "inputs": [{ "amount": 10, "paid": true }, { "amount": 5, "paid": true }, { "amount": 20, "paid": false }],
+  "expected_totals": [15, 35, 25, 35],
+  "actual": "Vite production build passed. Playwright assertions could not start because macOS denied Chromium MachPortRendezvous registration (permission denied); no browser assertions were executed.",
+  "check_command": "node 02_Day_Introduction_to_React/applied-labs/r19-t043/check.mjs"
+}
