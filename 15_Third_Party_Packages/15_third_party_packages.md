@@ -446,6 +446,10 @@ Try to also learn how to use the package _classnames_ and _validator_.
 
 ## Exercises: Level 3
 
+### Added applied activity: a third-party display boundary
+
+The [status-adapter lab](applied-labs/r19-t039/README.md) is an added activity, not an original numbered exercise. It adapts an application value and empty fallback to a small display-component stub. Its check covers known and empty input plus bounded values of 8, 64 and 256 characters, reporting render counts without a speed threshold. Run `npm run check` from the lab directory.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 14](../14_Day_Component_Life_Cycles/14_component_life_cycles.md) | [Day 16 >>]()
