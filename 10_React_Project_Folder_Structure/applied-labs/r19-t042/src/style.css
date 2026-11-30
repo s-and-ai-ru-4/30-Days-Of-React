@@ -1,0 +1,4 @@
+:root { font: 18px/1.5 system-ui, sans-serif; color: #182333; background: #f5f7fb; }
+body { margin: 0; } main { max-width: 38rem; margin: 4rem auto; padding: 2rem; background: white; border-radius: 1rem; box-shadow: 0 8px 30px #18233318; }
+button { padding: .65rem 1rem; border: 0; border-radius: .5rem; color: white; background: #3157a4; font: inherit; cursor: pointer; }
+input { display: block; width: min(100%, 28rem); padding: .6rem; font: inherit; } kbd { padding: .1rem .4rem; background: #e8ecf5; border-radius: .25rem; }

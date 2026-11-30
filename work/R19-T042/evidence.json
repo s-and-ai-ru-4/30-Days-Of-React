@@ -1,0 +1,7 @@
+{
+  "task": "R19-T042",
+  "environment": { "node": "v24.22.3", "vite": "5.4.14", "playwright": "1.51.0", "browser": "Chromium 134.0.6998.35" },
+  "expected": ["button increments once", "ArrowUp increments once", "irrelevant keys do not increment", "ArrowUp in the editable field does not increment"],
+  "actual": "Vite production build passed. Playwright assertions could not start because macOS denied Chromium MachPortRendezvous registration (permission denied); no browser assertions were executed.",
+  "check_command": "node 10_React_Project_Folder_Structure/applied-labs/r19-t042/check.mjs"
+}

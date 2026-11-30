@@ -618,6 +618,10 @@ Well done. Time to do some exercises for your brain and muscles.
 
 Coming
 
+## Added applied activity: controlled events
+
+The [controlled events lab](applied-labs/r19-t042/README.md) is an added activity, not an original numbered exercise. Click **Increment** or press **ArrowUp** outside an editable field; each applies one increment, while irrelevant keys and typing in the notes field leave the count unchanged. Run the lab's browser check with `npm run check` from its directory.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 9](../09_Day_Conditional_Rendering/09_conditional_rendering.md) | [Day 11 >>](../11_Day_Events/11_events.md)
