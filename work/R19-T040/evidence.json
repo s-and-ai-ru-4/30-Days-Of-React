@@ -1,0 +1,7 @@
+{
+  "task": "R19-T040",
+  "environment": { "node": "v24.22.3", "vite": "5.4.14", "playwright": "1.51.0", "browser": "Chromium 134.0.6998.35" },
+  "expected": ["blank task rejected", "two valid tasks added", "one task completed", "completed filter displays only that task", "one-line inverted predicate mutant rejected"],
+  "actual": "Vite production build passed. Playwright assertions could not start because macOS denied Chromium MachPortRendezvous registration (permission denied); browser and mutation assertions were not executed.",
+  "check_command": "node 30_conclusions/applied-labs/r19-t040/check.mjs"
+}

@@ -29,6 +29,10 @@ Now it is time to express your thoughts about the Author and 30DaysOfReact. You 
 
 # Exercises
 
+## Added applied activity: regression-focused task board
+
+The [task-board lab](applied-labs/r19-t040/README.md) is an added activity, not an original numbered exercise. Add two tasks, complete one and filter completed to leave exactly one; blank tasks are rejected with accessible feedback. Its focused test also rejects a one-line mutant that reverses the completion filter. Run `npm run check` from the lab directory.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 29](../29_explore/29_explore.md)
