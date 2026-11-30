@@ -1,0 +1,8 @@
+{
+  "task": "R19-T044",
+  "environment": { "node": "v24.22.3", "vite": "5.4.14", "playwright": "1.51.0", "browser": "Chromium 134.0.6998.35" },
+  "input": "<script>alert(1)</script>",
+  "expected": ["input appears as literal text", "no alert or script element is created from the input", "image alt is descriptive", "product card remains visible"],
+  "actual": "Vite production build passed. Playwright assertions could not start because macOS denied Chromium MachPortRendezvous registration (permission denied); no browser assertions were executed.",
+  "check_command": "node 03_Day_Setting_Up/applied-labs/r19-t044/check.mjs"
+}

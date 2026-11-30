@@ -766,6 +766,10 @@ The boilerplate code can be found [here](../03/../03_Day_Setting_Up/30-days-of-r
 
 ![User Card](../images/user_card_design_jsx.png)
 
+## Added applied activity: JSX escaping
+
+The [product-card lab](applied-labs/r19-t044/README.md) is an added activity, not an original numbered exercise. Its image has descriptive alternative text, and the supplied description `<script>alert(1)</script>` appears as literal text. Run its browser check with `npm run check` from the lab directory.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 2](../02_Day_Introduction_to_React/02_introduction_to_react.md) | [Day 4 >>](../04_Day_Components/04_components.md)
