@@ -614,6 +614,16 @@ Coming
 
 Coming
 
+## Applied lab (added activity): remote-data state regression
+
+This lab was added to the lesson as an explicitly specified applied lab. [R19-T049](./applied-labs/r19-t049/README.md) uses an injected fetch adapter with loading, error, and retry states and a **regression-focused mutation test**: a one-line mutant of the decisive condition (`status === 'error'` → `status !== 'error'`) is verified to break the focused test, while the correct implementation passes all 4 tests.
+
+- Input: 200 success fixture. Expected result: data list visible, no alert rendered.
+- Input: rejected request. Expected result: error alert and Retry button visible, no content.
+- Mutation evidence: `work/R19-T049/negative-run.txt` records 3/4 failures on the mutant.
+
+Check it with `node 14_Day_Component_Life_Cycles/applied-labs/r19-t049/check.mjs` from the repository root.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 13](../13_Day_Controlled_Versus_Uncontrolled_Input/13_uncontrolled_input.md) | [Day 15 >>](../15_Third_Party_Packages/15_third_party_packages.md)
