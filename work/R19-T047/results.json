@@ -1,0 +1,53 @@
+{
+  "task": "R19-T047",
+  "command": "node 26_Context/applied-labs/r19-t047/check.mjs",
+  "ranAt": "2026-11-28T09:28:29.863Z",
+  "versions": {
+    "node": "v26.13.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "esbuild": "0.28.2",
+    "@playwright/test": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "results": [
+    {
+      "name": "contract: toggling root theme updates all consumers within the provider",
+      "input": "click \"Toggle Root Theme\"",
+      "expected": {
+        "root1": "dark",
+        "root2": "dark"
+      },
+      "actual": {
+        "root1": "dark",
+        "root2": "dark"
+      },
+      "status": "pass"
+    },
+    {
+      "name": "contract: independently provided subtree maintains its own state across root toggles",
+      "input": "toggle root theme twice, then toggle nested theme",
+      "expected": {
+        "nestedRemainsIsolated": true
+      },
+      "actual": {
+        "nestedIndependent": true
+      },
+      "status": "pass"
+    },
+    {
+      "name": "contribution focus: demonstrates error state on empty/invalid input and recovers on valid input without restart",
+      "input": [
+        "submit empty string \"\"",
+        "submit invalid \"neon\"",
+        "submit valid \"solarized\""
+      ],
+      "expected": "error alert appears on invalid, clears and updates theme on valid",
+      "actual": {
+        "recoveredTheme": "solarized",
+        "alertDismissed": true
+      },
+      "status": "pass"
+    }
+  ]
+}

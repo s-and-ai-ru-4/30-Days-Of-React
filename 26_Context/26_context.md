@@ -34,5 +34,15 @@ It seems the react documentation has pretty good information about context, you 
 
 # Exercises
 
+## Applied lab (added activity): context scope & independent subtrees
+
+This lab was added to the lesson as an explicitly specified applied lab. [R19-T047](./applied-labs/r19-t047/README.md) provides a theme context with a toggle and nested consumers, verifying that toggling updates all consumers inside the provider, an independently provided subtree keeps its own state, and invalid inputs display errors with instant recovery on valid input.
+
+- Input: click "Toggle Root Theme". Expected result: all consumers in root provider switch between light and dark.
+- Input: nested independent subtree toggle. Expected result: nested consumers change independently without affecting root consumers.
+- Input: invalid/empty theme followed by valid input. Expected result: error alert is displayed, and valid submission recovers theme without restarting the app.
+
+Check it with `node 26_Context/applied-labs/r19-t047/check.mjs` from the repository root.
+
 🎉 CONGRATULATIONS ! 🎉
 [<< Day 25](../25_Custom_Hooks/25_custom_hooks.md) | [Day 27>>](../27_Ref/27_ref.md)
