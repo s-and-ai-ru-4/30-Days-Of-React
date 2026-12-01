@@ -234,6 +234,10 @@ Implement the following using onMouseEnter event
 
 Coming
 
+## Added activity: R19-T037 controlled form validation (executable lesson example)
+
+Use the [R19-T037 applied lab](applied-labs/r19-t037/README.md) as an added activity to practice labelled controlled inputs, `onChange`, and `onSubmit` validation with a worked trace from raw input through intermediate state to output. **Inputs:** submit with blank `Name` and `Email`; then enter `  Grace Hopper  ` and `grace-invalid`; finally update `Email` to `  GRACE@EXAMPLE.COM  ` and submit again. **Expected result:** blank name or invalid email blocks submission (`Submission count: 0`) with inline `role="alert"` messages; correcting each field clears its error and shows the intermediate normalized values; and valid submit produces one normalized payload `{"name":"Grace Hopper","email":"grace@example.com"}`.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 10](../10_React_Project_Folder_Structure/10_react_project_folder_structure.md) | [Day 12 >>](../12_Day_Forms/12_forms.md)
