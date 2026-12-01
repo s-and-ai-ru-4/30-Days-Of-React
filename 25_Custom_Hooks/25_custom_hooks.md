@@ -223,6 +223,10 @@ Note: Continue building the countries application
 1 Build the following application using [countries API](https://restcountries.eu/rest/v2/all).
 [DEMO](https://www.30daysofreact.com/day-23/countries-data)
 
+## Added activity: R19-T035 `useToggle` deterministic fixture lab
+
+Use the [R19-T035 applied lab](applied-labs/r19-t035/README.md) as an added activity to practice building a reusable `useToggle` custom hook with injected time and storage fixtures across two independent panels. **Inputs:** toggle `Panel A`, explicitly `Set OFF` / `Set ON` / `Reset` `Panel A`, then `Set OFF` and `Reset` `Panel B` across two separate isolated runs. **Expected result:** toggling `Panel A` leaves `Panel B` and its transition tick unchanged, explicit `Set` and `Reset` restore each panel's initial state, and both isolated runs produce identical DOM output, deterministic timestamps, and storage snapshots.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 24](../24_projects/24_projects.md) | [Day 26>>](../26_Context/26_context.md)

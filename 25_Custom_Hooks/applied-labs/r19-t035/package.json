@@ -1,0 +1,16 @@
+{
+  "name": "r19-t035-usetoggle-deterministic-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^7.1.11"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.1"
+  }
+}
