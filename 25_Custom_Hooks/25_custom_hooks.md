@@ -223,6 +223,10 @@ Note: Continue building the countries application
 1 Build the following application using [countries API](https://restcountries.eu/rest/v2/all).
 [DEMO](https://www.30daysofreact.com/day-23/countries-data)
 
+## Added activity: R19-T038 `useToggle` failure-and-recovery lab
+
+Use the [R19-T038 applied lab](applied-labs/r19-t038/README.md) as an added activity to practice custom-hook reuse (`useToggle`) across two independent panels with failure and recovery handling. **Inputs:** submit an empty explicit value and then `"maybe"` in `Panel A`; next submit `"true"` in `Panel A` without reloading; finally exercise `Toggle`, `Set ON`, `Set OFF`, and `Reset` across `Panel A` and `Panel B`. **Expected result:** empty and invalid inputs display inline errors on `Panel A` without corrupting `Panel A` or `Panel B`, submitting `"true"` clears the error and recovers `Panel A` to `ON`, toggling `Panel A` leaves `Panel B` unchanged, and `Reset` restores each panel's initial boolean state.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 24](../24_projects/24_projects.md) | [Day 26>>](../26_Context/26_context.md)
