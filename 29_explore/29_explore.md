@@ -37,6 +37,10 @@ Congratulations for making to this far. You are are unstoppable. So far you have
 
 Coming ...
 
+## Added activity: R19-T034 testable component contract (selectable list)
+
+Use the [R19-T034 applied lab](applied-labs/r19-t034/README.md) as an added activity to practice building and verifying a testable React component contract with local fixtures. **Inputs:** press `ArrowDown` + `Enter` and `ArrowDown` + `Space` on the listbox; click the disabled `Beta (Disabled)` option; trigger `Controlled: Select Alpha` and `Controlled: Clear`; then click `Load Empty List` and `Restore Sample List`. **Expected result:** keyboard selection activates enabled options while skipping disabled items; clicking a disabled item leaves `aria-selected="false"` and preserves the current selection; controlled updates sync `aria-selected` and output immediately; an empty list displays `No items available` with `Selected: None`; and the selection invariant holds at every step.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 27](../27_Ref/27_ref.md) | [Day 29>>]()
