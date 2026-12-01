@@ -33,6 +33,10 @@ Congratulations for making it to this far. Now, you have a solid understanding o
 Use the following two APIs, [all cats](https://api.thecatapi.com/v1/breeds) and [a single cat][https://api.thecatapi.com/v1/images/search?breed_id=abys]. In the single cat API, you can get url property which is the image of the cat.
 Your result should look like this [demo](https://www.30daysofreact.com/day-20/cats).
 
+## Added activity: R19-T036 cat-gallery failure recovery
+
+Use the [R19-T036 applied lab](applied-labs/r19-t036/README.md) as an added activity to practice pagination, failure recovery, and stale-response protection using local cat-breed fixtures and an extracted page coordinator (`catPageCoordinator.js`). **Inputs:** load `Page 1`, switch to `Page 3`, request `Page 2` (fails once) and click `Retry Page 2`, then enable the slow Page 2 race fixture and click `Page 2` immediately followed by `Page 3`. **Expected result:** switching pages replaces rather than appends cards, `Retry Page 2` recovers from the error state, and the late `Page 2` response is ignored so `Page 3` stays rendered.
+
 🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 19](../19_projects/19_projects.md) | [Day 21>>]()
